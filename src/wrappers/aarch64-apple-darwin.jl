@@ -5,9 +5,8 @@ JLLWrappers.@generate_wrapper_header("ORTools")
 JLLWrappers.@declare_library_product(libortools, "@rpath/libortools.9.dylib")
 JLLWrappers.@declare_library_product(libortools_flatzinc, "@rpath/libortools_flatzinc.9.dylib")
 JLLWrappers.@declare_executable_product(fzncpsat)
-JLLWrappers.@declare_file_product(optional_boolean)
-JLLWrappers.@declare_file_product(ortools_glop_parameters)
-JLLWrappers.@declare_file_product(ortools_graph_flow_problem)
+JLLWrappers.@declare_executable_product(sat_runner)
+JLLWrappers.@declare_executable_product(solve)
 JLLWrappers.@declare_file_product(proto_bop_parameters)
 JLLWrappers.@declare_file_product(proto_constraint_solver_assignment)
 JLLWrappers.@declare_file_product(proto_constraint_solver_demon_profiler)
@@ -18,6 +17,8 @@ JLLWrappers.@declare_file_product(proto_constraint_solver_routing_parameters)
 JLLWrappers.@declare_file_product(proto_constraint_solver_search_limit)
 JLLWrappers.@declare_file_product(proto_constraint_solver_search_stats)
 JLLWrappers.@declare_file_product(proto_constraint_solver_solver_parameters)
+JLLWrappers.@declare_file_product(ortools_glop_parameters)
+JLLWrappers.@declare_file_product(ortools_graph_flow_problem)
 JLLWrappers.@declare_file_product(proto_linear_solver)
 JLLWrappers.@declare_file_product(proto_math_opt_callback)
 JLLWrappers.@declare_file_product(proto_math_opt_infeasible_subsystem)
@@ -45,8 +46,7 @@ JLLWrappers.@declare_file_product(proto_sat_parameters)
 JLLWrappers.@declare_file_product(proto_scheduling_course_scheduling)
 JLLWrappers.@declare_file_product(proto_scheduling_jobshop_scheduling)
 JLLWrappers.@declare_file_product(proto_scheduling_rcpsp)
-JLLWrappers.@declare_executable_product(sat_runner)
-JLLWrappers.@declare_executable_product(solve)
+JLLWrappers.@declare_file_product(optional_boolean)
 function __init__()
     JLLWrappers.@generate_init_header()
     JLLWrappers.@init_library_product(
@@ -66,19 +66,14 @@ function __init__()
         "bin/fzn-cp-sat",
     )
 
-    JLLWrappers.@init_file_product(
-        optional_boolean,
-        "include/ortools/util/optional_boolean.proto",
+    JLLWrappers.@init_executable_product(
+        sat_runner,
+        "bin/sat_runner",
     )
 
-    JLLWrappers.@init_file_product(
-        ortools_glop_parameters,
-        "include/ortools/glop/parameters.proto",
-    )
-
-    JLLWrappers.@init_file_product(
-        ortools_graph_flow_problem,
-        "include/ortools/graph/flow_problem.proto",
+    JLLWrappers.@init_executable_product(
+        solve,
+        "bin/solve",
     )
 
     JLLWrappers.@init_file_product(
@@ -129,6 +124,16 @@ function __init__()
     JLLWrappers.@init_file_product(
         proto_constraint_solver_solver_parameters,
         "include/ortools/constraint_solver/solver_parameters.proto",
+    )
+
+    JLLWrappers.@init_file_product(
+        ortools_glop_parameters,
+        "include/ortools/glop/parameters.proto",
+    )
+
+    JLLWrappers.@init_file_product(
+        ortools_graph_flow_problem,
+        "include/ortools/graph/flow_problem.proto",
     )
 
     JLLWrappers.@init_file_product(
@@ -266,14 +271,9 @@ function __init__()
         "include/ortools/scheduling/rcpsp/rcpsp.proto",
     )
 
-    JLLWrappers.@init_executable_product(
-        sat_runner,
-        "bin/sat_runner",
-    )
-
-    JLLWrappers.@init_executable_product(
-        solve,
-        "bin/solve",
+    JLLWrappers.@init_file_product(
+        optional_boolean,
+        "include/ortools/util/optional_boolean.proto",
     )
 
     JLLWrappers.@generate_init_footer()
